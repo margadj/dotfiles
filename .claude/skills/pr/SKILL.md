@@ -34,6 +34,7 @@ Review-first PR creation. Never skip the review gate.
    - **On each new comment** — parse it. If it raises an *issue, nit, or advisory*: fix it (commit + push, which re-triggers review), then reply on the thread explaining what you changed or — for points you deliberately decline — why (cite precedent/config, as you would in `receiving-code-review`). If it's approval/chatter, note it and keep watching.
    - **Exit condition** — stop the loop (omit the next ScheduleWakeup, `TaskStop` the Monitor) once the latest review verdict has **zero issues, zero nits, zero advisory** (e.g. an explicit LGTM) *and* CI is green. Report the clean state. Never let "advisory only / safe to merge" end the loop while any nit text remains unaddressed — address or explicitly decline each one first.
    - This loop **never merges** (see Rules). Getting to a clean review ≠ merging.
+   - **When Auto-fix is on**, the app's `<ci-monitor-event>` messages replace this loop. If an event quotes `claude[bot]`'s "Claude Code is working…" placeholder comment, don't wait for another event. The bot edits that same comment with its findings, and the edit sends no event. Instead: take the run id from the comment's "View job" link, wait for that run to finish (`gh run watch <run-id>`), re-read the same comment by its id (`gh api repos/<owner>/<repo>/issues/comments/<comment-id>`), and act on its findings as if they had arrived in an event.
 
 ## Rules
 

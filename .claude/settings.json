@@ -1,4 +1,7 @@
 {
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
   "permissions": {
     "allow": [
       "Bash(/opt/homebrew/bin/tmux capture-pane *)",
@@ -11,15 +14,6 @@
     "defaultMode": "auto"
   },
   "model": "opus",
-  "skillOverrides": {
-    "superpowers:dispatching-parallel-agents": "off",
-    "superpowers:finishing-a-development-branch": "off",
-    "superpowers:receiving-code-review": "off",
-    "superpowers:requesting-code-review": "off",
-    "superpowers:systematic-debugging": "off",
-    "superpowers:using-git-worktrees": "off",
-    "superpowers:writing-skills": "off"
-  },
   "hooks": {
     "Notification": [
       {
@@ -205,29 +199,35 @@
     "padding": 0
   },
   "enabledPlugins": {
-    "caveman@caveman": true,
-    "chrome-devtools-mcp@claude-plugins-official": true,
     "claude-code-setup@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
     "pr-review-toolkit@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "flow@claude-kit": true
   },
   "extraKnownMarketplaces": {
-    "caveman": {
+    "claude-kit": {
       "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
+        "source": "directory",
+        "path": "/Users/margad_j/Development/claude-kit"
       }
     }
   },
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "advisorModel": "fable",
   "awaySummaryEnabled": false,
+  "prefersReducedMotion": true,
+  "skipWorkflowUsageWarning": true,
   "theme": "dark-ansi",
   "editorMode": "normal",
+  "switchModelsOnFlag": false,
   "terminalProgressBarEnabled": false,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": false,
